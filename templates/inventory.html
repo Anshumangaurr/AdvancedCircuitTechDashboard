@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #121212;
+            color: #f0f0f0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.4rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            background: #2e3b4e;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        tr:hover {
+            background-color: #2a2a2a;
+        }
+
+        .edit-form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="number"] {
+            width: 80px;
+            padding: 6px 10px;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background: #222;
+            color: white;
+        }
+
+        button {
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s ease-in-out;
+        }
+
+        button:hover {
+            background-color: #0b5ed7;
+        }
+
+        .back-btn {
+            margin-top: 40px;
+            display: inline-block;
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #565e64;
+        }
+
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            tr {
+                margin-bottom: 15px;
+                background: #1e1e1e;
+                border-radius: 10px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            }
+
+            th {
+                background: #2e3b4e;
+            }
+
+            td, th {
+                text-align: left;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📦 Product Inventory</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price (₹)</th>
+                <th>Quantity</th>
+                <th>Update Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.product_name }}</td>
+                <td>{{ product.product_type }}</td>
+                <td>{{ product.unit_price }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('update_quantity', product_id=product.product_id) }}" class="edit-form">
+                        <input type="number" name="quantity" min="0" value="{{ product.quantity }}">
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div style="text-align:center;">
+        <a href="{{ url_for('home') }}" class="back-btn">← Back to Home</a>
+    </div>
+
+</body>
+</html>

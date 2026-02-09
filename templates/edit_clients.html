@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Product</title>
+<style>
+body {background:#121826; color:#e0e0e0; font-family:sans-serif;}
+header {background:#1f2937; padding:20px; text-align:center; font-size:28px; color:#00ffff;}
+.container {width:80%; margin:40px auto; background:#1e293b; padding:30px; border-radius:10px;}
+input {width:100%; padding:10px; margin-bottom:15px; border-radius:6px; border:none; background:#2d3748; color:#fff;}
+input[type="submit"] {background:#38bdf8; cursor:pointer;}
+input[type="submit"]:hover {background:#0ea5e9;}
+a.back-link {color:#00bcd4; text-decoration:none; display:inline-block; margin-bottom:15px;}
+</style>
+</head>
+<body>
+<header>Edit Product</header>
+<div class="container">
+<a href="{{ url_for('products') }}" class="back-link">← Back to Products</a>
+<form method="POST" action="{{ url_for('update_product') }}">
+<input type="hidden" name="product_id" value="{{ product['product_id'] }}">
+<label>Name:</label><input type="text" name="name" value="{{ product['name'] }}" required>
+<label>Type:</label><input type="text" name="type" value="{{ product['type'] }}" required>
+<label>Price:</label><input type="number" step="0.01" name="price" value="{{ product['price'] }}" required>
+<label>Description:</label><input type="text" name="description" value="{{ product['description'] }}" required>
+<label>Active Quantity:</label><input type="number" name="active_quantity" value="{{ product['active_quantity'] }}" required>
+<label>Used Quantity:</label><input type="number" name="used_quantity" value="{{ product['used_quantity'] }}" required>
+<input type="submit" value="Update Product">
+</form>
+</div>
+</body>
+</html>

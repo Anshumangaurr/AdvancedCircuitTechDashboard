@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced Circuit and Technologies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #0f172a, #1e293b), 
+                  url('https://images.unsplash.com/photo-1605902711622-cfb43c4437d5?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.65);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 20px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      margin-bottom: 60px;
+      color: #facc15;
+      text-shadow: 0 2px 25px rgba(0, 0, 0, 0.95);
+      animation: fadeInDown 1s ease forwards;
+    }
+
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1200px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 35px 30px;
+      width: 280px;
+      text-align: center;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      color: #e0f2fe;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, rgba(34, 211, 238, 0.2), rgba(59, 130, 246, 0.2));
+      transform: rotate(0deg);
+      transition: transform 0.6s ease;
+      z-index: 0;
+    }
+
+    .card:hover::before {
+      transform: rotate(45deg);
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #38bdf8;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card p {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card a {
+      background: #22d3ee;
+      color: #0f172a;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      display: inline-block;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .card a:hover {
+      background: #06b6d4;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    footer {
+      margin-top: 70px;
+      color: #cbd5e1;
+      font-size: 1rem;
+      text-align: center;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 3rem;
+      }
+      .card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <h1>Advanced Circuit and Technologies</h1>
+    <div class="card-container">
+      <div class="card">
+        <h2>Employees</h2>
+        <p>Manage employee records and roles.</p>
+        <a href="/employees">Open</a>
+      </div>
+      <div class="card">
+        <h2>Products</h2>
+        <p>View and edit product inventory.</p>
+        <a href="/products">Open</a>
+      </div>
+      <div class="card">
+        <h2>Inventory Light</h2>
+        <p>Track light component inventory.</p>
+        <a href="/inventory_light">Open</a>
+      </div>
+      <div class="card">
+        <h2>Clients</h2>
+        <p>Manage client data and contacts.</p>
+        <a href="/clients">Open</a>
+      </div>
+      <div class="card">
+        <h2>Orders</h2>
+        <p>View and manage placed orders.</p>
+        <a href="/orders">Open</a>
+      </div>
+      <div class="card">
+        <h2>Lights</h2>
+        <p>Manage light types and specs.</p>
+        <a href="/lights">Open</a>
+      </div>
+    </div>
+    <footer>© 2025 Advanced Circuit and Technologies. All rights reserved.</footer>
+  </div>
+</body>
+</html>

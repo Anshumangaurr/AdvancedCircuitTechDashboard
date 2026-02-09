@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Inventory Light Item</title>
+<style>
+    body {background-color:#121826; color:#e0e0e0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+    header {background-color:#1f2937; padding:20px; text-align:center; color:#00ffff; font-size:28px;}
+    .container {width:80%; margin:40px auto; background-color:#1e293b; padding:30px; border-radius:10px;}
+    label {display:block; margin-bottom:8px; font-weight:bold;}
+    input[type="text"], input[type="number"] {width:100%; padding:10px; border-radius:6px; border:none; background-color:#2d3748; color:white; margin-bottom:15px;}
+    input[type="submit"] {background-color:#38bdf8; color:white; padding:10px 16px; border:none; border-radius:6px; cursor:pointer; font-weight:bold;}
+    input[type="submit"]:hover {background-color:#0ea5e9;}
+    a.back-link {display:inline-block; margin-bottom:15px; color:#00bcd4; text-decoration:none;}
+</style>
+</head>
+<body>
+<header>Edit Inventory Light Item</header>
+<div class="container">
+<a href="{{ url_for('inventory_light') }}" class="back-link">← Back to Inventory Light</a>
+
+<form method="POST" action="{{ url_for('update_inventory_light') }}">
+    <input type="hidden" name="material_id" value="{{ item['material_id'] }}">
+    <label>Material Name:</label>
+    <input type="text" name="material_name" value="{{ item['material_name'] }}" required>
+    <label>Quantity:</label>
+    <input type="text" name="quantity" value="{{ item['quantity'] }}" required>
+    <label>Description:</label>
+    <input type="text" name="description" value="{{ item['description'] }}" required>
+    <label>Active Quantity:</label>
+    <input type="number" name="active_quantity" value="{{ item['active_quantity'] }}" required>
+    <input type="submit" value="Update Item">
+</form>
+</div>
+</body>
+</html>
